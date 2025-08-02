@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <h2>Iniciar Sesión</h2>
+    <input type="email" id="email" placeholder="Correo electrónico">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+
+    <script>
+        function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const stored = JSON.parse(localStorage.getItem("usuario"));
+
+            if (stored && stored.email === email && stored.password === password) {
+                const codigo = Math.floor(100000 + Math.random() * 900000);
+                localStorage.setItem("codigo_verificacion", codigo);
+                alert("Código enviado a tu correo (simulado): " + codigo);
+                window.location.href = "verificacion.html";
+            } else {
+                alert("Correo o contraseña incorrectos.");
+            }
+        }
+    </script>
+</body>
+</html>
