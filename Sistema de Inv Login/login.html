@@ -30,7 +30,7 @@
       if (stored && stored.email === email && stored.password === password) {
         const codigo = Math.floor(100000 + Math.random() * 900000);
         localStorage.setItem("codigo_verificacion", codigo);
-        alert("Código de verificación enviado (simulado): " + codigo);
+        alert("Código de verificación enviado: " + codigo);
         window.location.href = "verificacion.html";
       } else {
         alert("Correo o contraseña incorrectos.");
